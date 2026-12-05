@@ -38,3 +38,29 @@ Built with AI pair-programming assistance; analysis decisions and interpretation
 - Skipped `ratings.csv` (72 MB, 6M individual ratings): `books.csv` already has the average rating and rating counts, which is all our questions need.
 - 9,101 of 10,000 books have a page count; 2 of those show 0 pages. Missing and zero values will be excluded from the page-length analysis.
 - Running the script twice skips files that already exist.
+
+---
+
+## 2026-12-05 — Step 4: SQLite database and SQL analysis
+
+**What:**
+- `src/load_to_sqlite.py` loads the CSV files into a SQLite database (`data/books.db`) and adds indexes on the join columns.
+- `sql/analysis_queries.sql` holds all SQL: a cleaned view (`books_clean`) and one query per question.
+- `src/run_queries.py` runs every query and prints the result. The notebook will reuse it, so the SQL lives in one place.
+
+**Why:** SQL is the main tool in most data analyst jobs. Answering the questions in SQL first, then visualising in Python, mirrors a real workflow: database → query → chart.
+
+**SQL techniques used:** CTEs (`WITH`), window functions (`NTILE`, `RANK`, `ROW_NUMBER`, `SUM() OVER ()`), `CASE`, string functions for cleaning, `HAVING`, a `VALUES` lookup table, a view.
+
+**Cleaning decisions:**
+- Main author = first author listed (translators/illustrators are often listed second).
+- Series books are detected from the title pattern `(Series Name, #N)`.
+- 0 pages → missing. Negative tag counts (6 rows) dropped.
+- Tags are noisy (`to-read`, `owned`, `kindle`) and have synonyms (`ya` / `young-adult`), so they are mapped to a fixed list of 16 genres. Each book gets one main genre: the one users tagged most.
+
+**First findings:**
+- **Q1 pages:** weak relationship. The longest quarter (427+ pages) rates highest (4.06), but the shortest quarter is second (4.02). Not a simple "longer = better".
+- **Q2 consistency:** Bill Watterson (Calvin and Hobbes): 13 books, lowest-rated still 4.61.
+- **Q3 decades:** ratings are flat, about 3.98–4.08 in every decade. Older books in a "top 10k" list are survivors (classics), which may push their averages up.
+- **Q4 genres:** Non-fiction has the most books (16.6%), Fantasy has the most ratings in total (80M). Comics & Manga has the highest average (4.23).
+- **Q5 series:** series books average 4.06 vs 3.95 for standalone. Added follow-up **Q5b**: later books in a series rate higher (#1: 4.00 → #5+: 4.12) while getting fewer ratings. Likely reason: only readers who liked book #1 continue (selection bias).
