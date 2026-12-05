@@ -81,3 +81,13 @@ Built with AI pair-programming assistance; analysis decisions and interpretation
 **Correction found while charting (Q1):** Pearson r = 0.13 looked like a weak positive link, but Spearman r = 0.06. Checking the longest books showed why: box sets (A Song of Ice and Fire #1-5, Harry Potter Boxset) have thousands of pages and ratings above 4.6. Without books over 1,000 pages, Pearson drops to 0.05. Lesson: check outliers before trusting a correlation.
 
 **Small issue:** pandas' Spearman needs scipy. Instead of adding a dependency, I computed it as Pearson correlation on ranks, which is the definition of Spearman.
+
+---
+
+## 2026-12-05 — Step 6: README
+
+**What:** Wrote `README.md` in English: project summary, questions, findings table, one chart and short explanation per question, SQL highlights with an example query, project structure, how to run, data source and license, limitations.
+
+**Why:** The README is the first (often the only) thing a recruiter reads. It leads with findings and charts, keeps the SQL skills visible, and explains how to reproduce everything.
+
+**Notes:** The data source is credited as the CC BY-SA 4.0 license requires. The clone URL has a `<repo-name>` placeholder until the GitHub repository is created.
