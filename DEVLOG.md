@@ -64,3 +64,20 @@ Built with AI pair-programming assistance; analysis decisions and interpretation
 - **Q3 decades:** ratings are flat, about 3.98–4.08 in every decade. Older books in a "top 10k" list are survivors (classics), which may push their averages up.
 - **Q4 genres:** Non-fiction has the most books (16.6%), Fantasy has the most ratings in total (80M). Comics & Manga has the highest average (4.23).
 - **Q5 series:** series books average 4.06 vs 3.95 for standalone. Added follow-up **Q5b**: later books in a series rate higher (#1: 4.00 → #5+: 4.12) while getting fewer ratings. Likely reason: only readers who liked book #1 continue (selection bias).
+
+---
+
+## 2026-12-05 — Step 5: Analysis notebook and charts
+
+**What:** `notebooks/analysis.ipynb` runs the SQL queries (via `load_queries()` from `src/run_queries.py`), adds a correlation check in pandas, and draws 5 charts saved to `images/`. The notebook is committed with its outputs so it can be read directly on GitHub.
+
+**Why:** SQL answers the questions; charts and short written findings make them easy to understand for someone who doesn't read SQL.
+
+**Chart decisions:**
+- Rating differences are small (3.9–4.2), so ratings are shown as dots/lines with a zoomed axis. Bars must start at 0, which would hide the differences.
+- No dual y-axis: Q3 uses two stacked panels (rating on top, number of books below).
+- One accent colour, light grid, values labelled directly on the chart.
+
+**Correction found while charting (Q1):** Pearson r = 0.13 looked like a weak positive link, but Spearman r = 0.06. Checking the longest books showed why: box sets (A Song of Ice and Fire #1-5, Harry Potter Boxset) have thousands of pages and ratings above 4.6. Without books over 1,000 pages, Pearson drops to 0.05. Lesson: check outliers before trusting a correlation.
+
+**Small issue:** pandas' Spearman needs scipy. Instead of adding a dependency, I computed it as Pearson correlation on ranks, which is the definition of Spearman.
