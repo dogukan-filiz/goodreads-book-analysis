@@ -97,8 +97,8 @@ WHERE rn = 1
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/dogukan-filiz/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/dogukan-filiz/goodreads-book-analysis.git
+cd goodreads-book-analysis
 python -m venv .venv
 
 # Windows
